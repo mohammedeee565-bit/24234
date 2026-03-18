@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة المنتجات</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="theme-toggle" id="themeToggle" role="button" tabindex="0">
+    <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"></svg>
+  </div>
+
+  <h1>نظام إدارة المنتجات</h1>
+  <h2>نظام الأسواق التجارية</h2>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="products">المنتجات</button>
+    <button class="tab-btn" data-tab="invoices">الفواتير</button>
+    <button class="tab-btn" data-tab="deleted">المحذوفات</button>
+  </div>
+
+  <!-- قسم المنتجات -->
+  <div id="products" class="tab-content active">
+    <div class="form-container">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="title" placeholder="اسم المنتج" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="number" step="0.01" id="price" placeholder="السعر" required>
+        </div>
+        <div class="form-group percent">
+          <input type="number" step="0.01" id="taxes" placeholder="الضرائب">
+        </div>
+        <div class="form-group">
+          <input type="number" step="0.01" id="ads" placeholder="إعلانات">
+        </div>
+        <div class="form-group percent">
+          <input type="number" step="0.01" id="discount" placeholder="خصم">
+        </div>
+        <div class="form-group">
+          <div class="total-box">المجموع: <span id="totalValue">0.00</span></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="number" step="" min="" id="count" placeholder="العدد" value="">
+        </div>
+        <div class="form-group">
+          <select id="category">
+            <option value="" disabled selected>اختر الفئة</option>
+            <option value="هواتف">الهواتف</option>
+            <option value="لابتوبات">اللابتوبات</option>
+            <option value="أجهزة لوحية">الأجهزة اللوحية</option>
+            <option value="كمبيوتر">كمبيوتر</option>
+            <option value="سامسونج">سامسونج</option>
+            <option value="أوبو">أوبو</option>
+            <option value="آيفون">آيفون</option>
+            <option value="ريدمي">ريدمي</option>
+            <option value="إكسسوارات إلكترونية">إكسسوارات إلكترونية</option>
+            <option value="تلفزيونات">تلفزيونات</option>
+            <option value="سماعات">سماعات</option>
+            <option value="كاميرات">كاميرات</option>
+            <option value="ألعاب إلكترونية">ألعاب إلكترونية</option>
+            <option value="منتجات غذائية">المنتجات الغائية</option>
+            <option value="مشروبات غازية">مشروبات غازية</option>
+            <option value="مخبوزات">مخبوزات</option>
+            <option value="فواكه وخضروات">فواكه وخضروات</option>
+            <option value="لحوم ودجاج">لحوم ودجاج</option>
+            <option value="ألبان وأجبان">ألبان وأجبان</option>
+            <option value="توابل وبهارات">توابل وبهارات</option>
+            <option value="حلويات">حلويات</option>
+            <option value="مياه معدنية">مياه معدنية </option>
+            <option value="قهوة و شاي">قهوة و شاي</option>
+            <option value="أدوية">الأدوية</option>
+            <option value="منظفات ومعقمات">المنظفات والمعقمات</option>
+            <option value="مستحضرات تجميل">مستحضرات تجميل</option>
+            <option value="عطور">عطور</option>
+            <option value="مستلزمات العناية بالبشرة">العناية بالبشرة</option>
+            <option value="مستلزمات العناية بالشعر">العناية بالشعر</option>
+            <option value="أدوات حلاقة">أدوات حلاقة</option>
+            <option value="مستلزمات منزلية">مستلزمات منزلية</option>
+            <option value="أدوات مكتبية">أدوات مكتبية</option>
+            <option value="ديكور منزلي">ديكور منزلي</option>
+            <option value="أثاث">أثاث</option>
+            <option value="أجهزة منزلية">أجهزة منزلية</option>
+            <option value="أدوات مطبخ">أدوات مطبخ</option>
+            <option value="إضاءة">إضاءة</option>
+            <option value="ملابس رجالية">ملابس رجالية</option>
+            <option value="ملابس نسائية">ملابس نسائية</option>
+            <option value="أطفال">ملابس أطفال</option>
+            <option value="أحذية">أحذية</option>
+            <option value="حقائب">حقائب</option>
+            <option value="ساعات">ساعات</option>
+            <option value="مجوهرات">مجوهرات</option>
+            <option value="معدات رياضية">معدات رياضية</option>
+            <option value="ملابس رياضية">ملابس رياضية</option>
+            <option value="ألعاب أطفال">ألعاب أطفال</option>
+            <option value="كتب ومجلات">كتب ومجلات</option>
+            <option value="موسيقى وأفلام">موسيقى وأفلام</option>
+            <option value="إكسسوارات سيارات">إكسسوارات سيارات</option>
+            <option value="زيوت وتشحيم">زيوت وتشحيم</option>
+            <option value="إطارات">إطارات</option>
+            <option value="مستلزمات حيوانات أليفة">مستلزمات حيوانات أليفة</option>
+            <option value="أطعمة حيوانات">أطعمة حيوانات</option>
+            <option value="هدايا">هدايا</option>
+            <option value="بطاقات تهنئة">بطاقات تهنئة</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+      </div>
+      <button id="createBtn" class="btn-accent">إنشاء منتج</button>
+    </div>
+
+    <div class="search-section">
+      <div>
+        <input type="text" id="searchTitle" placeholder="البحث باسم المنتج">
+        <button id="searchByTitleBtn" class="btn-accent">بحث باسم المنتج</button>
+      </div>
+      <div>
+        <input type="text" id="searchCategory" placeholder="البحث حسب الفئة">
+        <button id="searchByCategoryBtn" class="btn-accent">بحث حسب الفئة</button>
+      </div>
+    </div>
+
+    <table id="productTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>الاسم</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+          <th>الضرائب</th>
+          <th>إعلانات</th>
+          <th>الخصم</th>
+          <th>المجموع</th>
+          <th>الفئة</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="productList"></tbody>
+    </table>
+
+    <div class="actions-row">
+      <button id="totalByTitleBtn" class="btn-accent">💰 المجموع حسب الاسم</button>
+      <button id="totalByCategoryBtn" class="btn-accent">🏷️ المجموع حسب الفئة</button>
+      <button id="printProductsBtn" class="btn-success">🖨️ طباعة القائمة</button>
+    </div>
+  </div>
+
+  <!-- قسم الفواتير -->
+  <div id="invoices" class="tab-content">
+    <div class="invoice-form">
+      <h3 style="margin-bottom: 15px; text-align: right;">إنشاء فاتورة جديدة</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="clientName" placeholder="اسم العميل" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="clientPhone" placeholder="رقم الهاتف">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <select id="invoiceProduct" required>
+            <option value="">اختر منتجًا</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="number" step="" min="" id="invoiceQuantity" placeholder="الكمية" value="" required>
+        </div>
+        <div class="form-group">
+          <button id="addToInvoice" class="btn-accent" style="width: auto; padding: 10px;">إضافة إلى الفاتورة</button>
+        </div>
+      </div>
+      <table id="invoiceItems">
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>الكمية</th>
+            <th>السعر/وحدة</th>
+            <th>الإجمالي</th>
+            <th>حذف</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceItemsBody"></tbody>
+      </table>
+      <div style="margin-top: 20px; text-align: center;">
+        <div style="font-size: 1.4rem; margin: 15px 0; color: var(--success);">
+          الإجمالي النهائي: <span id="invoiceTotal">0.00</span>
+        </div>
+        <button id="saveInvoiceBtn" class="btn-success">حفظ الفاتورة</button>
+      </div>
+    </div>
+
+    <h3 style="margin: 30px 0 15px; text-align: center;">الفواتير المحفوظة</h3>
+    <table id="invoicesTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>التاريخ</th>
+          <th>العميل</th>
+          <th>الهاتف</th>
+          <th>عدد المنتجات</th>
+          <th>الإجمالي</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="invoicesList"></tbody>
+    </table>
+  </div>
+
+  <!-- قسم المحذوفات -->
+  <div id="deleted" class="tab-content">
+    <button id="showDeletedBtn" class="btn-danger" style="width: auto; margin: 0 auto; display: block;">عرض المحذوفات</button>
+    <table id="deletedTable" style="display: none;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>الاسم</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+          <th>الضرائب</th>
+          <th>إعلانات</th>
+          <th>الخصم</th>
+          <th>المجموع</th>
+          <th>الفئة</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="deletedList"></tbody>
+    </table>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
